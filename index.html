@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tongue Diabetes Detection | AI-Powered Healthcare</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="background-elements">
+        <div class="floating-plus floating-plus-1">+</div>
+        <div class="floating-plus floating-plus-2">+</div>
+        <div class="floating-plus floating-plus-3">+</div>
+        <div class="floating-plus floating-plus-4">+</div>
+        <div class="floating-plus floating-plus-5">+</div>
+    </div>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-text">Tongue Diabetes Detection</span>
+            </div>
+
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#info" class="nav-link">Diabetes Info</a></li>
+                <li><a href="#advanced" class="nav-link">Advanced</a></li>
+                <li><a href="#upload" class="nav-link">Upload</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Upload Section -->
+    <section class="upload-section" id="home">
+        <div class="upload-panel">
+            <h1 class="home-brand-title">“AI-Based Tongue Image Analysis for Diabetes Detection and Health Awareness System”</h1>
+            <h2 class="card-title">Upload Tongue Image</h2>
+
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <h3>Drag and drop your image</h3>
+                <p>or click to browse</p>
+                <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+            </div>
+
+            <button class="btn btn-primary upload-button" onclick="document.getElementById('imageUpload').click()">
+                <i class="fas fa-folder-open"></i> Choose Image
+            </button>
+
+            <p class="file-info">JPG, PNG support • Max 5MB</p>
+
+            <div id="previewContainer" class="preview-container" style="display: none;">
+                <img id="preview" class="preview-image">
+                <button class="btn btn-danger" onclick="clearImage()">
+                    <i class="fas fa-times"></i> Remove
+                </button>
+            </div>
+
+            <div id="result" class="result-container"></div>
+
+            <button class="btn btn-primary btn-large" id="detectBtn" onclick="predict()" style="display: none;">
+                <i class="fas fa-wand-magic-sparkles"></i> Analyze Image
+            </button>
+        </div>
+    </section>
+
+    <!-- Diabetes Information Section -->
+    <section class="info-section" id="info">
+        <div class="section-header">
+            <p class="eyebrow">Diabetes Information</p>
+            <h2 class="section-title">Know the risks. Detect early. Protect your health.</h2>
+            <p class="section-subtitle">Diabetes can develop silently, but small changes in habits and early screening can help prevent major complications.</p>
+        </div>
+
+        <div class="info-grid">
+            <article class="info-card info-card-primary">
+                <div class="icon-wrap blue">
+                    <i class="fas fa-heart-pulse"></i>
+                </div>
+                <h3>What is diabetes?</h3>
+                <p>Diabetes occurs when the body struggles to regulate blood sugar levels effectively, leading to long-term health risks.</p>
+            </article>
+
+            <article class="info-card">
+                <div class="icon-wrap green">
+                    <i class="fas fa-triangle-exclamation"></i>
+                </div>
+                <h3>Common symptoms</h3>
+                <p>Frequent thirst, blurry vision, fatigue, slow healing wounds, and unexplained weight changes may be warning signs.</p>
+            </article>
+
+            <article class="info-card">
+                <div class="icon-wrap purple">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <h3>Risk factors</h3>
+                <p>Age, family history, poor sleep, inactivity, and high-stress habits can increase the chance of developing diabetes.</p>
+            </article>
+
+            <article class="info-card">
+                <div class="icon-wrap orange">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <h3>Prevention</h3>
+                <p>Healthy meals, regular movement, good sleep, and early checkups can significantly reduce long-term risk.</p>
+            </article>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <strong>422M+</strong>
+                <span>people worldwide live with diabetes</span>
+            </div>
+            <div class="stat-box">
+                <strong>1 in 3</strong>
+                <span>adults are at risk of prediabetes</span>
+            </div>
+            <div class="stat-box">
+                <strong>95%</strong>
+                <span>AI-assisted screening accuracy target</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diabetes Awareness Section -->
+    <section class="advanced-section" id="advanced">
+        <div class="section-header">
+            <p class="eyebrow">Diabetes Awareness</p>
+            <h2 class="section-title">Early detection helps protect long-term health.</h2>
+            <p class="section-subtitle">Diabetes is a chronic condition that affects how the body uses sugar. When it is detected early, it is easier to manage and prevent serious complications.</p>
+        </div>
+
+        <div class="advanced-grid">
+            <div class="advanced-card">
+                <span class="step-number">01</span>
+                <h3>What it is</h3>
+                <p>Diabetes occurs when blood sugar levels stay too high because the body cannot produce or use insulin properly.</p>
+            </div>
+            <div class="advanced-card">
+                <span class="step-number">02</span>
+                <h3>Symptoms</h3>
+                <p>Common signs include frequent thirst, fatigue, blurry vision, slow healing wounds, and unexplained weight changes.</p>
+            </div>
+            <div class="advanced-card">
+                <span class="step-number">03</span>
+                <h3>Risk factors</h3>
+                <p>Family history, poor sleep, inactivity, obesity, stress, and unhealthy eating habits can increase the risk.</p>
+            </div>
+            <div class="advanced-card">
+                <span class="step-number">04</span>
+                <h3>Prevention</h3>
+                <p>Regular checkups, balanced nutrition, exercise, and healthy routines can reduce the chance of developing diabetes.</p>
+            </div>
+        </div>
+
+        <div class="feature-panel">
+            <div class="feature-panel-copy">
+                <p class="eyebrow dark">Why it matters</p>
+                <h3>Healthy habits begin with awareness.</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> Prevent complications like kidney, heart, and nerve problems</li>
+                    <li><i class="fas fa-check"></i> Improve energy, daily function, and overall well-being</li>
+                    <li><i class="fas fa-check"></i> Support faster treatment and better long-term outcomes</li>
+                    <li><i class="fas fa-check"></i> Encourage regular screening and medical guidance</li>
+                </ul>
+            </div>
+            <div class="feature-panel-badge">
+                <div class="badge-ring">
+                    <span>AI</span>
+                </div>
+                <p>Early screening support</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <p>&copy; 2026 Tongue Diabetes Detection. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Disclaimer</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
